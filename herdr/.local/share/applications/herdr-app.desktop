@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Herdr
+Comment=Manage terminals and coding agents
+Exec=sh -c "exec ~/.local/share/mise/shims/herdr-app"
+Icon=herdr-app
+Terminal=false
+Categories=Development;
+StartupWMClass=herdr-app

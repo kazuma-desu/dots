@@ -1,4 +1,9 @@
 # Workstation defaults. Project mise.toml files can override these.
+[tool_alias]
+herdr-core = "http:herdr-core"
+herdr-app = "http:herdr-app"
+omo = "github:code-yeongyu/oh-my-openagent"
+
 [tools]
 node = "24.24.0"
 python = "3.13.18"
@@ -15,6 +20,18 @@ eza = "0.23.5"
 fd = "10.5.2"
 fzf = "0.76.0"
 gh = "2.108.0"
+omo = { version = "5.1.164", matching = "omo-", bin = "omo" }
 ripgrep = "16.0.0"
 starship = "1.28.0"
 zoxide = "0.11.0"
+
+[tools.herdr-core]
+version = "0.1.23"
+postinstall = 'ln -s herdr-core "$MISE_TOOL_INSTALL_PATH/hc"'
+platforms.linux-x64.url = "https://releases.herdr.dev/core/{{ version }}/herdr-core-linux-x86_64.tar.gz"
+platforms.linux-x64.checksum = "sha256:c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d"
+
+[tools.herdr-app]
+version = "0.1.21"
+platforms.linux-x64.url = "https://releases.herdr.dev/app/{{ version }}/herdr-app-linux-x86_64.tar.gz"
+platforms.linux-x64.checksum = "sha256:bcd5055b2309268cdd9e7fa4b6ddfa3e3abc5c6ffb133dcbe61cea44a4a51d35"
