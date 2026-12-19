@@ -1,0 +1,21 @@
+[shell]
+polkit_agent = true
+
+[bar.default]
+position = "top"
+thickness = 40
+margin_edge = 0
+margin_ends = 0
+radius = 0
+padding = 14
+widget_spacing = 10
+background_opacity = 1.0
+compositor_blur = false
+capsule = false
+shadow = false
+contact_shadow = false
+border = "outline_variant"
+border_width = 0.0
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = ["media", "cpu", "ram", "tray", "network", "volume", "session"]
