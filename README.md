@@ -1,121 +1,60 @@
-# dotstack
+# dots
 
-Personal CachyOS dotfiles. **GNU Stow owns links; mise owns tools.** Neither
-installs system packages, changes the login shell, or enables a desktop session
-on your behalf. Use a permanent checkout location: moving it breaks links.
+CachyOS dotfiles. GNU Stow links individual files into `$HOME`; mise manages
+the toolchain. Run Stow **from this directory** so it reads `.stowrc`.
 
-## Start small
-
-On an up-to-date Arch/CachyOS system, install prerequisites yourself:
+## Shell
 
 ```fish
-sudo pacman -S --needed git stow mise fish
-cd ~/Projects/dotstack
-./dots list
-./dots plan mise fish cli
+sudo pacman -S --needed (cat packages.txt)
+stow -nv mise fish starship
 ```
 
-`./dots` with no arguments only previews. Resolve any conflicts below, then:
+Review the preview first. If a file already exists, compare it and move it
+aside before linking. For example, `mise use --global gh` creates a config;
+`gh` is already included here.
 
 ```fish
-./dots link mise fish cli
-mise trust
-mise install --dry-run
+diff -u ~/.config/mise/config.toml mise/.config/mise/config.toml
+mv -i ~/.config/mise/config.toml ~/.config/mise/config.toml.bak
+```
+
+On a fresh home skip that example. When the preview is clean:
+
+```fish
+stow mise fish starship
 mise install
 exec fish
 ```
 
-Review `mise.toml` before trusting. To start with fewer downloads, replace
-`mise install` with `mise install eza starship zoxide gh`. Note that `mise exec`
-can auto-install the remaining tools; remove unwanted entries from the
-manifest for a permanently smaller setup. Run `mise current`
-from your home directory to verify. `mise.toml` at the repo root defines tasks;
-`modules/mise/.config/mise/config.toml` becomes your **global** toolchain.
-Node, Python, Go, Temurin, Bun, uv and CLI versions are pinned; Rust follows
-stable. Adjust the manifest, then run `mise install` to update. A project's
-own `mise.toml` can select different versions. Don't also initialize fnm,
-SDKMAN, or a competing version manager in the same shell.
+`mise/.config/mise/config.toml` is the only tool list. Edit it before
+installing to omit runtimes. Keep local shell settings in
+`~/.config/fish/local.fish` or `~/.zsh/local.zsh`.
 
-## Pick modules
+## Optional packages
 
-| Module | Contents |
-| --- | --- |
-| `mise` | Global language runtimes and CLI tools |
-| `fish` | CachyOS integration when present, mise, abbreviations and optional CLI hooks |
-| `cli` | Catppuccin Starship prompt and Zellij bindings |
-| `zsh` | Alternative shell with history, completion, aliases and mise; no plugin downloads at login |
-| `terminal` | Ghostty and Alacritty; CaskaydiaCove Nerd Font and Mono |
-| `editors` | Micro theme and NvChad Neovim setup; first Neovim launch downloads plugins |
-| `desktop` | Umbriel, Noctalia with bold Rubik and floating bar, Luciole |
-| `fonts` | Fontconfig aliases with Noto fallbacks, not font binaries |
-| `niri` | Optional alternative compositor, using Noctalia and Alacritty |
-
-Only `mise fish cli` are selected when omitting names. Install desktop apps,
-fonts, Zsh and Neovim separately as needed. The Umbriel bindings use Ghostty,
-Luciole, Zen and Variety. The launcher image comes from CachyOS. Install Rubik,
-CaskaydiaCove Nerd Font and Noto before using `fonts`. Noctalia state overrides
-may take priority over the linked file.
+Install only the applications you use. Each Stow package works independently.
 
 ```fish
-./dots plan terminal editors fonts
-./dots link terminal editors fonts
-./dots plan desktop
-./dots link desktop
+# Umbriel desktop and its shortcut targets
+sudo pacman -S --needed umbriel noctalia ghostty luciole zen-browser-bin variety cachyos-hello
+stow umbriel noctalia ghostty luciole fonts
+
+# Alternative apps
+stow alacritty niri zsh nvim
 ```
 
-After trusting the repo, `mise run plan terminal`, `mise run link terminal`
-and `mise run unlink terminal` call the same script. Or use plain Stow:
+- Install Rubik separately in `~/.local/share/fonts/`. The `fonts` package
+  sets aliases, not font binaries. `cachyos-hello` supplies the launcher icon.
+- Copy `examples/outputs.local.toml` to `~/.config/umbriel/outputs.local.toml`
+  only after adjusting it for your monitor. Niri shortcuts use Alacritty,
+  Firefox, Zed, Nautilus and Noctalia.
+- Neovim downloads NvChad plugins on first start. Its config uses a C compiler,
+  Tree-sitter CLI, StyLua and the HTML/CSS servers from `vscode-langservers-extracted`.
 
-```fish
-stow --dir=modules --target="$HOME" --no-folding --simulate --verbose terminal
-```
+## Maintenance
 
-## Existing machines and rollback
-
-Stow reports a conflict rather than overwriting a real file, even if identical.
-Compare each conflict. For example, with an existing Fish config:
-
-If `~/.config/mise/config.toml` already exists (for example, after installing
-`gh` with `mise use --global`), compare it with the `mise` module and preserve
-any local tool choices before backing it up and linking the module. The module
-already includes `gh`.
-
-```fish
-diff -u ~/.config/fish/config.fish modules/fish/.config/fish/config.fish
-mkdir -p ~/.local/state/dotstack-backup/fish
-mv -in ~/.config/fish/config.fish ~/.local/state/dotstack-backup/fish/
-./dots plan fish
-./dots link fish
-```
-
-Keep any local additions in `~/.config/fish/local.fish` or `~/.zsh/local.zsh`.
-Do not use `--adopt` to resolve conflicts: it can replace the repo version.
-To roll back the example:
-
-```fish
-./dots unlink fish
-mv -in ~/.local/state/dotstack-backup/fish/config.fish ~/.config/fish/
-```
-
-Unlink before moving the checkout or removing a managed file from it.
-Unlinking `mise` does not uninstall tools. For a modified file, edit the
-repo source and check `git diff`. For new files rerun `link`. If an app
-replaces a link with a regular file, compare it as a conflict. Never mirror
-all of `~/.config` back into Git.
-
-The wrapper expects the standard `~/.config` location, ignores user `.stowrc`
-options and uses file links, not directory symlinks. Keep monitor overrides in
-`~/.config/umbriel/outputs.local.toml` (see `examples/outputs.local.toml`;
-check your actual mode first). Preserve any current output settings there
-**before** switching Umbriel configs. Validate with `umbriel config validate`.
-
-## Checks and origins
-
-`mise run test` or `bash tests/stow.sh` uses a temporary home and real GNU
-Stow. No sudo, live deployment, or tool downloads required for the Bash test.
-
-Based on `kazuma-desu/dotfiles` at `bbf5f19` (shell, Neovim, Starship,
-Zellij, Stow) and `kazuma-desu/dots` at `34bf0b1` (Fish, desktop, terminals,
-Micro), with the local Rubik and Noctalia changes. Excludes generated Micro
-syntax files, Fish universal state, browser data, old installer scripts and
-machine-specific session state.
+Edit linked files in place. Run `stow fish` again for new files or `stow -D fish`
+to unlink. Unlink before moving the checkout. Avoid `--adopt` and check for
+implicit options in `~/.stowrc`. If migrating from the old `modules/` layout,
+unlink with the old checkout first. Test in a disposable home with `bash tests/stow.sh`.

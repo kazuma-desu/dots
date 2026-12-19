@@ -1,13 +1,7 @@
 fish_add_path --global "$HOME/.local/bin" "$HOME/.kimi-code/bin" "$HOME/.opencode/bin"
 status is-interactive; or return
 
-if test -r /usr/share/cachyos-fish-config/cachyos-config.fish
-    source /usr/share/cachyos-fish-config/cachyos-config.fish
-end
-
-if type -q mise
-    mise activate fish | source
-end
+type -q mise; and mise activate fish | source
 
 if type -q eza
     alias ls 'eza --icons --group-directories-first'
