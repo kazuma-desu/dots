@@ -1,0 +1,68 @@
+[shell]
+polkit_agent = true
+font_family = "Rubik"
+
+[theme]
+builtin = "Catppuccin"
+source = "builtin"
+mode = "dark"
+
+[bar.default]
+font_weight = 700
+position = "top"
+thickness = 44
+margin_edge = 6
+margin_ends = 8
+radius = 16
+padding = 6
+widget_spacing = 8
+background_opacity = 0.0
+compositor_blur = false
+capsule = true
+capsule_fill = "surface_container"
+capsule_padding = 12
+capsule_thickness = 0.82
+capsule_radius = 13
+shadow = false
+contact_shadow = false
+border = "outline_variant"
+border_width = 0.0
+start = ["group:nav", "media"]
+center = ["group:time"]
+end = ["group:stats", "tray", "group:controls", "session"]
+
+[[bar.default.capsule_group]]
+id = "nav"
+padding = 10
+members = ["launcher", "workspaces"]
+
+[[bar.default.capsule_group]]
+id = "time"
+padding = 15
+members = ["date", "clock"]
+fill = "primary"
+foreground = "on_primary"
+
+[[bar.default.capsule_group]]
+id = "stats"
+padding = 12
+members = ["cpu", "ram"]
+
+[[bar.default.capsule_group]]
+id = "controls"
+padding = 12
+members = ["network", "volume"]
+
+[widget.launcher]
+custom_image = "/usr/share/icons/hicolor/scalable/apps/org.cachyos.hello.svg"
+scale = 1.25
+
+[widget.media]
+hide_when_no_media = true
+max_length = 300
+
+[widget.network]
+show_label = false
+
+[widget.session]
+capsule_foreground = "error"
