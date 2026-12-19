@@ -36,11 +36,19 @@ Keep local settings in `~/.zsh/local.zsh` or `~/.config/fish/local.fish`.
 
 ### Zsh
 
-One `.zshrc`, no plugin manager. Optional CachyOS/Arch packages:
+For plugins, install Antidote once after linking `zsh`:
 
 ```sh
-sudo pacman -S --needed zsh-completions zsh-autosuggestions zsh-syntax-highlighting
+git clone --depth 1 --branch v2.4.0 https://github.com/mattmc3/antidote.git ~/.antidote
+exec zsh
 ```
+
+The first launch downloads the plugins in `~/.zsh_plugins.txt` and generates
+`~/.zsh_plugins.zsh` outside Git. Edit the list, not the generated file.
+Run `antidote update --bundles` to refresh plugins. Without Antidote, native
+completion still works. With fzf installed, fzf-tab handles Tab.
+Press Esc twice to toggle `sudo` on the current command, or recall the last
+command on an empty line. Review it before pressing Enter.
 
 Ctrl-P/N search by prefix. Ctrl-R uses Atuin, then fzf if Atuin is absent.
 Use `z` for directory jumps; `cd` stays native. `l`, `la`, `ll`, `lt`, `lr`

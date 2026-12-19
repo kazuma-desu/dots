@@ -9,7 +9,6 @@ setopt share_history hist_ignore_space hist_ignore_all_dups hist_save_no_dups hi
 unsetopt beep
 
 autoload -Uz compinit
-compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 bindkey -e
 bindkey '^p' history-search-backward
@@ -38,14 +37,14 @@ fi
 (( $+commands[atuin] )) && eval "$(atuin init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
+# Load fzf-tab after fzf's bindings, before the widget wrappers.
+if [[ -r ~/.antidote/antidote.zsh ]]; then
+  _has_fzf() { (( $+commands[fzf] )) }
+  source ~/.antidote/antidote.zsh
+  antidote load
+fi
+(( $+functions[compdef] )) || compinit
+
 if [[ -r ~/.zsh/local.zsh ]]; then
   source ~/.zsh/local.zsh
-fi
-
-# Optional distro plugins. Highlighting must see the final widget bindings.
-if [[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
-if [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
