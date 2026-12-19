@@ -5,13 +5,16 @@ the toolchain. Run Stow **from this directory** so it reads `.stowrc`.
 
 ## Shell
 
-```fish
-sudo pacman -S --needed (cat packages.txt)
-stow -nv mise fish starship
+Pick Zsh or Fish. For Fish, replace `zsh` with `fish` in the commands below.
+Both can be linked together and share mise and Starship.
+
+```sh
+sudo pacman -S --needed zsh $(cat packages.txt)
+stow -nv mise zsh starship
 ```
 
-Review the preview first. If a file already exists, compare it and move it
-aside before linking. For example, `mise use --global gh` creates a config;
+Review the preview first. Compare and back up existing files such as
+`~/.zshrc` before linking. For example, `mise use --global gh` creates a config;
 `gh` is already included here.
 
 ```fish
@@ -21,15 +24,29 @@ mv -i ~/.config/mise/config.toml ~/.config/mise/config.toml.bak
 
 On a fresh home skip that example. When the preview is clean:
 
-```fish
-stow mise fish starship
+```sh
+stow mise zsh starship
 mise install
-exec fish
+zsh
 ```
 
-`mise/.config/mise/config.toml` is the only tool list. Edit it before
-installing to omit runtimes. Keep local shell settings in
-`~/.config/fish/local.fish` or `~/.zsh/local.zsh`.
+`exit` returns to your previous shell. This does not change your login shell.
+Edit `mise/.config/mise/config.toml` before installing to omit runtimes.
+Keep local settings in `~/.zsh/local.zsh` or `~/.config/fish/local.fish`.
+
+### Zsh
+
+One `.zshrc`, no plugin manager. Optional CachyOS/Arch packages:
+
+```sh
+sudo pacman -S --needed zsh-completions zsh-autosuggestions zsh-syntax-highlighting
+```
+
+Ctrl-P/N search by prefix. Ctrl-R uses Atuin, then fzf if Atuin is absent.
+Use `z` for directory jumps; `cd` stays native. `l`, `la`, `ll`, `lt`, `lr`
+and `ld` use eza. `init-venv` creates and activates a uv environment.
+If upgrading from the previous Zsh layout, unlink it with the old checkout
+first so `~/.zsh/options.zsh` isn't left dangling.
 
 ## Optional packages
 
@@ -41,7 +58,7 @@ sudo pacman -S --needed umbriel noctalia ghostty luciole zen-browser-bin variety
 stow umbriel noctalia ghostty luciole fonts
 
 # Alternative apps
-stow alacritty niri zsh nvim
+stow alacritty niri nvim
 ```
 
 - Install Rubik separately in `~/.local/share/fonts/`. The `fonts` package
