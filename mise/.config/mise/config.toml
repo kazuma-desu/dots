@@ -24,6 +24,9 @@ omo = { version = "5.1.164", matching = "omo-", bin = "omo" }
 ripgrep = "16.0.0"
 starship = "1.28.0"
 zoxide = "0.11.0"
+neovim = "0.13.0"
+tree-sitter = "0.27.3"
+stylua = "2.7.0"
 
 [tools.herdr-core]
 version = "0.1.23"
