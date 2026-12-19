@@ -1,6 +1,5 @@
 git
 stow
 mise
-fish
 ttf-cascadia-code-nerd
 noto-fonts

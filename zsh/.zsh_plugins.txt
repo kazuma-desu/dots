@@ -1,0 +1,5 @@
+zsh-users/zsh-completions path:src kind:fpath post:compinit
+Aloxaf/fzf-tab conditional:_has_fzf
+ohmyzsh/ohmyzsh path:plugins/sudo
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
