@@ -1,12 +1,9 @@
-# Large caches and app state
-.config/variety/
-.config/zen/
-.config/mozilla/
-.config/pulse/
-.config/dconf/
-.config/autostart/variety.desktop
-.config/micro/buffers/
-
-# Backups and logs
 *.bak
-*.log
+*.swp
+*~
+.env
+.env.*
+*.local.toml
+!examples/outputs.local.toml
+fish_variables
+.mise.local.toml

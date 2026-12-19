@@ -1,0 +1,19 @@
+# The toolchain lives in the Stow package, not in this checkout's scope.
+[settings]
+task.run_auto_install = false
+
+[tasks.plan]
+description = "Preview Stow links (default: mise fish cli)"
+run = "./dots plan"
+
+[tasks.link]
+description = "Link selected modules without replacing existing files"
+run = "./dots link"
+
+[tasks.unlink]
+description = "Remove managed links for the selected modules"
+run = "./dots unlink"
+
+[tasks.test]
+description = "Exercise Stow in a temporary home"
+run = "bash tests/stow.sh"
