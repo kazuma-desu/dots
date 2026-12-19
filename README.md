@@ -60,6 +60,23 @@ first so `~/.zsh/options.zsh` isn't left dangling.
 
 Install only the applications you use. Each Stow package works independently.
 
+### Herdr and Omo
+
+With `mise` linked, install Core (`hc` or `herdr-core`), Desktop (`herdr-app`)
+and `omo` on Linux x86-64. For a launcher entry with the bundled icon:
+
+```sh
+mise install herdr-core herdr-app omo
+stow herdr
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+ln -s ~/.local/share/mise/installs/herdr-app/global/herdr-app.svg ~/.local/share/icons/hicolor/scalable/apps/herdr-app.svg
+```
+
+Desktop requires Vulkan. The launcher uses mise's default shim directory.
+Update both Herdr versions and their corresponding release checksums together.
+
+### Desktop and editors
+
 ```fish
 # Umbriel desktop and its shortcut targets
 sudo pacman -S --needed umbriel noctalia ghostty luciole zen-browser-bin variety cachyos-hello

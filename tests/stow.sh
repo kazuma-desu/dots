@@ -4,7 +4,7 @@ cd -- "$(dirname -- "$0")/.."
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 export HOME="$scratch/test home"
-packages=(alacritty fish fonts ghostty luciole mise niri noctalia nvim starship umbriel zsh)
+packages=(alacritty fish fonts ghostty herdr luciole mise niri noctalia nvim starship umbriel zsh)
 mkdir -p "$scratch/repo" "$HOME/.config/fish"
 cp -R .stowrc "${packages[@]}" "$scratch/repo/"
 cd "$scratch/repo"
